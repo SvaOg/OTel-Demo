@@ -28,8 +28,6 @@ OTel-Demo/
 Defines all four services on a shared bridge network so they can reach each other by service name.
 
 ```yaml
-version: "3.8"
-
 networks:
   otel:
     driver: bridge
@@ -66,7 +64,7 @@ services:
 
   # ── Grafana Tempo ─────────────────────────────────────────────────
   tempo:
-    image: grafana/tempo:latest
+    image: grafana/tempo:2.7.2
     container_name: tempo
     command: ["-config.file=/etc/tempo.yaml"]
     volumes:

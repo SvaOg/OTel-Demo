@@ -27,7 +27,7 @@ Do not suggest alternatives unless asked. The stack is intentional:
 | opentelemetry-exporter-otlp | latest stable (gRPC preferred) |
 | OTel Collector | `otel/opentelemetry-collector-contrib` |
 | Prometheus | `prom/prometheus` |
-| Grafana Tempo | `grafana/tempo` |
+| Grafana Tempo | `grafana/tempo:2.7.2` (pinned — v3 requires Kafka) |
 | Grafana | `grafana/grafana` |
 
 All backend services run in Docker Compose. Do not introduce additional dependencies (e.g. Jaeger, Zipkin, InfluxDB) without being asked.

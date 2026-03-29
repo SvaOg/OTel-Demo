@@ -1,0 +1,43 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317   # Python simulator connects here
+
+processors:
+  batch:
+    # Buffers spans/metrics before forwarding — reduces network chatter
+
+exporters:
+
+  # Exposes a /metrics endpoint that Prometheus scrapes
+  prometheus:
+    endpoint: "0.0.0.0:8889"
+
+  # Forwards traces to Tempo over OTLP HTTP
+  otlphttp/tempo:
+    endpoint: "http://tempo:4318"
+    tls:
+      insecure: true
+
+  # Prints every span to the Collector log — useful for debugging
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+
+    traces:
+      receivers:  [otlp]
+      processors: [batch]
+      exporters:  [otlphttp/tempo, debug]
+
+    metrics:
+      receivers:  [otlp]
+      processors: [batch]
+      exporters:  [prometheus]
