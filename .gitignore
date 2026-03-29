@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Docker volumes (if ever bind-mounted locally)
+docker/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Grafana dashboard exports (add explicitly when ready to commit)
+dashboards/*.json
