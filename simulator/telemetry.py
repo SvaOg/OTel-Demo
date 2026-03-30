@@ -21,8 +21,6 @@ def init_telemetry(service_name, extra_attributes=None):
     tracer_provider.add_span_processor(
         BatchSpanProcessor(OTLPSpanExporter(endpoint="localhost:4317", insecure=True))
     )
-    trace.set_tracer_provider(tracer_provider)
-
     # MeterProvider = factory for meters; configured once per process
     meter_provider = MeterProvider(
         resource=resource,
@@ -33,9 +31,13 @@ def init_telemetry(service_name, extra_attributes=None):
             )
         ],
     )
-    metrics.set_meter_provider(meter_provider)
 
+    # Get tracer/meter directly from their providers — not from the global.
+    # The OTel SDK rejects set_tracer_provider / set_meter_provider after the
+    # first call, so using the global getters would give every device the same
+    # provider (device-001's). Going directly guarantees each device's signals
+    # carry its own Resource attributes.
     return (
-        trace.get_tracer(service_name),
-        metrics.get_meter(service_name),
+        tracer_provider.get_tracer(service_name),
+        meter_provider.get_meter(service_name),
     )
