@@ -8,17 +8,18 @@ from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExport
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 
 
-def init_telemetry(service_name):
-    # Resource = who is sending; attached to every span and metric from this process
-    resource = Resource.create({"service.name": service_name})
+def init_telemetry(service_name, extra_attributes=None):
+    attrs = {"service.name": service_name}
+    if extra_attributes:
+        attrs.update(extra_attributes)
+
+    # Resource = who is sending; all attributes here appear on every signal
+    resource = Resource.create(attrs)
 
     # TracerProvider = factory for tracers; configured once per process
     tracer_provider = TracerProvider(resource=resource)
     tracer_provider.add_span_processor(
-        # BatchSpanProcessor buffers spans and sends them in bulk
-        BatchSpanProcessor(
-            OTLPSpanExporter(endpoint="localhost:4317", insecure=True)
-        )
+        BatchSpanProcessor(OTLPSpanExporter(endpoint="localhost:4317", insecure=True))
     )
     trace.set_tracer_provider(tracer_provider)
 
@@ -26,7 +27,6 @@ def init_telemetry(service_name):
     meter_provider = MeterProvider(
         resource=resource,
         metric_readers=[
-            # PeriodicExportingMetricReader pushes metrics every N milliseconds
             PeriodicExportingMetricReader(
                 OTLPMetricExporter(endpoint="localhost:4317", insecure=True),
                 export_interval_millis=5000,
