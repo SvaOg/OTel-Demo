@@ -1,4 +1,4 @@
-# Agent Instructions — Trembler Fleet OTel Demo
+# Agent Instructions — Trimble Fleet OTel Demo
 
 This file provides context and working guidelines for any AI coding agent assisting with this project. Read it before making changes.
 
@@ -23,6 +23,7 @@ Do not suggest alternatives unless asked. The stack is intentional:
 | Component | Version / Image |
 |---|---|
 | Python | 3.11+ |
+| uv (Astral) | package + venv manager — use `uv add` / `uv run` |
 | opentelemetry-sdk | latest stable |
 | opentelemetry-exporter-otlp | latest stable (gRPC preferred) |
 | OTel Collector | `otel/opentelemetry-collector-contrib` |

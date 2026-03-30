@@ -1,6 +1,6 @@
-# Trembler Fleet — OpenTelemetry Demo
+# Trimble Fleet — OpenTelemetry Demo
 
-A step-by-step educational project that simulates a fleet of IoT "trembler" devices sending telemetry through the full OpenTelemetry stack.
+A step-by-step educational project that simulates a fleet of IoT "Trimble" devices sending telemetry through the full OpenTelemetry stack.
 
 Each simulated device reports CPU load, battery level, and GPS location via the OpenTelemetry Python SDK. Signals flow through an OTel Collector to Prometheus (metrics) and Grafana Tempo (traces), with a Grafana Geomap dashboard showing all devices on a world map.
 
